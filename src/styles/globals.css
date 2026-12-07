@@ -1,0 +1,306 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink-25 text-body text-ink-800 antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Patient Portal layout root: body type switches to 16/24 through the token override in tokens.css. */
+  [data-app='portal'] {
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+  }
+
+  /* Inputs are at least 16px on phones so iOS does not zoom the page on focus. */
+  @media (max-width: 767px) {
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='hidden']),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /*
+   * Touch devices: every interactive element gets at least a 44x44px hit area, even when it looks
+   * smaller. Buttons, tabs, and menu items extend their hit area with an invisible ::after; text
+   * fields and checkbox labels get a 44px minimum height. `:where()` keeps specificity at zero so
+   * utilities such as `absolute` still win.
+   */
+  @media (pointer: coarse) {
+    :where(
+      button,
+      summary,
+      [role='button'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='option'],
+      [role='switch'],
+      [role='checkbox'],
+      [role='radio'],
+      nav a[href]
+    ):not(:disabled) {
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    :where(
+      button,
+      summary,
+      [role='button'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='option'],
+      [role='switch'],
+      [role='checkbox'],
+      [role='radio'],
+      nav a[href]
+    )::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--touch-target));
+      height: max(100%, var(--touch-target));
+      transform: translate(-50%, -50%);
+    }
+
+    :where(
+      input:not([type='checkbox'], [type='radio'], [type='range'], [type='hidden'], [type='file']),
+      select
+    ) {
+      min-height: var(--touch-target);
+    }
+
+    :where(label:has(> input[type='checkbox']), label:has(> input[type='radio'])) {
+      min-height: var(--touch-target);
+    }
+  }
+
+  h1 {
+    @apply text-h1 text-ink-900;
+  }
+
+  h2 {
+    @apply text-h2 text-ink-900;
+  }
+
+  h3 {
+    @apply text-h3 text-ink-900;
+  }
+
+  a {
+    @apply text-primary-700;
+  }
+
+  a:hover {
+    @apply text-primary-600;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    @apply font-mono text-mono;
+  }
+
+  ::placeholder {
+    @apply text-ink-400;
+    opacity: 1;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-ink-900;
+  }
+
+  /* Focus ring: 2px red with a 2px white offset. Transparent outline keeps it visible in forced-colors mode. */
+  :focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-300) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--ink-300);
+    border: 2px solid transparent;
+    border-radius: var(--radius-full);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Skeleton placeholder: a light sweep (1.2s linear loop, transform only) over an ink-100 block.
+   * Static under reduced motion: OS setting or the in-app "Reduce motion" preference.
+   */
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-ink-100;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, var(--ink-50), transparent);
+    animation: skeleton-sweep 1.2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+      animation: none;
+      display: none;
+    }
+  }
+
+  html[data-reduce-motion='true'] .skeleton::after {
+    animation: none;
+    display: none;
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@layer utilities {
+  /* Tabular figures for numbers in tables and KPI cards. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Monospace identifiers: MRN, hospital ID, claim numbers. */
+  .id-text {
+    @apply font-mono text-mono;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
+  /* Uppercase table header / eyebrow label. */
+  .label-caps {
+    @apply text-caption uppercase text-ink-600;
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  /* Invisible 44x44px hit area for small controls that are not covered by the global touch rule. */
+  .touch-target {
+    position: relative;
+  }
+
+  .touch-target::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--touch-target));
+    height: max(100%, var(--touch-target));
+    transform: translate(-50%, -50%);
+  }
+
+  /* The staff bottom navigation and similar chrome hide while the on-screen keyboard is open. */
+  html[data-keyboard='open'] .hide-on-keyboard {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: var(--ink-0) !important;
+    color: var(--ink-900) !important;
+  }
+
+  body {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: underline;
+  }
+
+  table,
+  figure,
+  img,
+  tr {
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

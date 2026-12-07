@@ -90,7 +90,7 @@ Target and benchmark lines are dashed `#7A6F6F`. Risk tiers use a red ramp: Tier
 
 ## 3. Typography
 
-- Font family: `"Inter", "Segoe UI", system-ui, -apple-system, sans-serif`. Inter is self-hosted (`/public/fonts`), weights 400, 500, 600, 700.
+- Font family: `"Inter", "Segoe UI", system-ui, -apple-system, sans-serif`. Inter is self-hosted through the `@fontsource/inter` package (Latin subset, bundled into the build), weights 400, 500, 600, 700. JetBrains Mono comes from `@fontsource/jetbrains-mono` (400).
 - Numbers in tables and KPI cards use `font-variant-numeric: tabular-nums`.
 - Monospace (MRN, claim numbers, HL7 messages, API keys): `"JetBrains Mono", "Consolas", monospace`, 13px.
 

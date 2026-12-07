@@ -1,0 +1,14 @@
+# CareSuite — rules for every task
+- Product: CareSuite, a frontend-only healthcare platform demo. The specification is in docs/frontend/ (README.md is the index). Always read the docs referenced in the task before coding.
+- Frontend only: no backend, no real APIs, no database. All data comes from src/services/* (async functions returning Promises) backed by src/mocks/*. Pages and components never import from src/mocks directly.
+- Stack: Vite, React 18, TypeScript strict, React Router v6 (lazy routes), Tailwind CSS mapped to CSS variables, Radix UI primitives, lucide-react icons, TanStack Table v8, React Hook Form + Zod, Recharts, date-fns, Zustand (persisted to localStorage key caresuite:v1:<store>), TanStack Query, Motion for React (`motion`), @dnd-kit, vaul.
+- Design: clean, modern, minimal, professional, red theme exactly as in docs/frontend/foundation/02-design-system.md. Use tokens only, never hard-coded hex values in components. Critical clinical states use the critical style (filled --primary-900 badge + AlertOctagon icon + label), never plain brand red.
+- Motion: every component and page animates per docs/frontend/foundation/07-motion-and-animation.md using src/motion tokens and variants. Always support reduced motion. Animate only transform and opacity (plus SVG stroke/clip-path for charts).
+- Responsive: every page is fully functional from 320px to 2560px, portrait and landscape, per docs/frontend/foundation/08-responsive-design.md. Mobile-first Tailwind. Touch targets >= 44px on coarse pointers. No hover-only features. Never hide a feature on small screens.
+- Every page has loading (skeleton), empty, error (with Retry), and permission-denied states.
+- Use the shared components from docs/frontend/foundation/03-component-library.md; only create module-specific components when the module doc defines them.
+- Routes, page names, and file names must match docs/frontend/foundation/04-app-shell-navigation-and-routing.md and the module docs (one page file per "### 3.N" page spec in features/<module>/pages/).
+- Demo data must use the canonical demo cast and ID formats in docs/frontend/foundation/05-mock-data-and-frontend-state.md.
+- Accessibility: WCAG 2.1 AA, keyboard reachable, visible focus, labels on every input, aria-live for toasts and live updates.
+- Code: small typed components, no `any`, no dead code, comments only for constraints the code can't show. US English in UI text.
+- After each task: run `npm run typecheck` and `npm run lint`, fix errors, and summarize what was built and how to verify it.
