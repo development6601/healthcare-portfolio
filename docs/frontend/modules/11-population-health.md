@@ -560,3 +560,28 @@ Persona switches are noted per step. The Scenario Launcher seeds the 5,000-patie
 - [ ] The eye-exam practical example reaches 499 of 640 completed (78.0%) and the measure moves from 36.0% to 85.9%.
 - [ ] Executives see aggregates only; patient identifiers are masked for roles without PHI permission; physicians see only their own patients on patient-level tables.
 - [ ] Every status uses the shared vocabulary, critical states use the critical badge or banner (never plain red text), and each header, modal, and form has at most one primary button.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** every population number drills down to the exact patient list behind it; cohorts recompute live as rules change; gap closure is attributed to the outreach that caused it; geographic and social-needs (SDOH) overlays where data allows.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Population Overview | Risk pyramid with movement between tiers since last period; gap closure velocity; forecast of measure performance at year end | Animated risk pyramid; KPI targets; insight strip |
+| 3.2 Populations and Cohorts | Cohort comparison (two cohorts side by side); membership change over time; sharing with teams | Card / table toggle; sparkline of size; favorites |
+| 3.3 Cohort Builder | Nested rule groups (AND/OR); live rolling count with breakdown; rule templates; save as draft; preview members | Rule chips with drag reorder; live count animation; conditional steps |
+| 3.4 Cohort Detail | Member list with risk and gaps; demographics breakdown; export to campaign or care program | Tabs with counts; charts with drill; bulk actions |
+| 3.5 Risk Stratification | Model explanation per patient (top contributing factors); rising-risk detection; tier change alerts | Factor bars; tier migration sankey or flow; group by tier |
+| 3.6 Chronic Disease Programs | Program outcomes vs targets; enrollment funnel; capacity per care manager | Program cards with progress rings; drill to registry |
+| 3.7 Program Registry | Control status per patient (controlled, uncontrolled, unknown); last values with trends; bulk outreach | Row expansion with trend; status chips; saved views |
+| 3.8 Preventive Care Tracking | Due and overdue by measure and location; outreach effectiveness; patient-level due lists | Heat map by measure and location; drill chain |
+| 3.9 Care Gap Worklist | Prioritized by impact (measure weight, closability); bulk outreach and scheduling; gap closure evidence capture | Group by measure; impact chips; keyboard triage |
+| 3.10 Quality Performance | Measure performance vs benchmarks and stars thresholds; patients needed to reach next threshold | Gauge per measure; threshold markers; narrative summary |
+| 3.11 Measure Detail | Numerator and denominator lists; exclusions with reasons; trend with annotations | Drill from chart to patient list; exclusion chips |
+
+**Additional acceptance criteria**
+
+- [ ] Every count on these pages opens the list of exactly those patients.
+- [ ] The Cohort Builder's live count matches the cohort size after saving.

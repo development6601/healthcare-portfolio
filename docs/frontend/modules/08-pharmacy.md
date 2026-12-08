@@ -442,3 +442,27 @@ The Scenario Launcher seeds Nora Quinn at Step 1 (clarithromycin RX-4398876 acti
 - [ ] The drug catalog supports add, edit, deactivate, and formulary-status changes with an audited reason, and the Drug Detail shows alternatives.
 - [ ] The Inventory Expiry tab lists expired and soon-to-expire lots with dispose and return actions; an expired lot cannot be selected at fill.
 - [ ] The Scenario Launcher runs "E-Prescription to Dispense" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** barcode-driven workflow everywhere (scan field accepts simulated scans and camera scan on mobile); inventory reacts to every dispense and receipt in real time; controlled-substance actions require step-up MFA and witness where required; promise-time tracking for every prescription.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Pharmacy Dashboard | Queue throughput with promise-time compliance; stock-out risk forecast; interaction overrides trend; revenue today | Queue stage KPIs with targets; insight strip; TV mode for the pharmacy floor |
+| 3.2 Prescription Queue | Priority by promise time and patient waiting; workload balancing between pharmacists; bulk move between stages; filters by insurance status | Stage board with WIP limits and timers; tabs on phones; live insert |
+| 3.3 Prescription Processing | DUR checks (interaction, allergy, duplicate therapy, dose range) with severity; therapeutic substitution suggestions; insurance adjudication simulation with rejection codes; barcode verification; label and counseling sheet preview | Step workspace with pre-submit checklist; critical alert modal; scan feedback flashes |
+| 3.4 Drug Catalog and Formulary | Formulary tiers by plan; generic alternatives with cost savings; NDC search | Comparison table; tier chips; saved views |
+| 3.5 Drug Detail | Monograph sections; interaction list; stock across locations; price history | Tabs with counts; sparkline price trend; related prescriptions |
+| 3.6 Inventory | Reorder points with suggested quantities from usage trends; expiry tracking with FEFO; lot recall search; cycle counts | Expiry countdown chips; totals footer; heat map by shelf |
+| 3.7 Purchase Orders and Receiving | Auto-generated POs from reorder points; receive by scan with discrepancy capture; vendor performance | Receiving workspace with scan field; PO status pipeline |
+| 3.8 Interaction Alert Log | Override analytics (by prescriber, drug pair); alert fatigue insights; export for P&T committee | Group by severity; drill chain; narrative summary |
+| 3.9 Refill Management | Refill-due predictions; auto-refill enrollment; prescriber authorization requests with tracking | Calendar of due refills; SLA chips; bulk request |
+| 3.10 Pharmacy Billing and POS | Split tender; insurance copay and discount cards; receipts; end-of-day reconciliation | POS layout optimized for touch; running totals; success animation |
+
+**Additional acceptance criteria**
+
+- [ ] Every dispense decrements inventory by lot, and expired or recalled lots cannot be dispensed.
+- [ ] Every interaction override records a reason and appears in the Interaction Alert Log and the audit log.

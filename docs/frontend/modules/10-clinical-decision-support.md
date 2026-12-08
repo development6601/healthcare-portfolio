@@ -560,3 +560,27 @@ Seed: Ivan Petrov's ECG on Dec 5, 2026 shows QTc 520 ms; ciprofloxacin is active
 - [ ] Override analytics show rates by rule, clinician, department, and reason, list review candidates, and drill down to the alert list.
 - [ ] The QT practical example ends with sertraline signed, citalopram never signed, and alert `CDS-240118` recorded as "Order changed".
 - [ ] The Scenario Launcher runs "Point-of-Care Safety Alert" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** every alert shows its evidence (rule, data points, guideline citation) and its firing logic in plain language; alert fatigue metrics (fire rate, override rate) on every rule; tiered interruptiveness (passive, soft stop, hard stop) consistently styled.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 CDS Dashboard | Alert volume, acceptance, and override rates with targets; top noisy rules; outcomes (prevented events, simulated) | KPI targets; insight strip recommending rule tuning |
+| 3.2 Clinical Alerts and Notifications | Triage by severity; snooze with reason; bulk acknowledge low-severity alerts; route to care team | Group by patient or severity; critical style; live insert |
+| 3.3 Drug Interaction Checker | Multi-drug regimen check; severity and mechanism; alternatives with formulary tier; patient-specific factors (renal function, QTc) | Interaction matrix view; evidence disclosure; print summary |
+| 3.4 Guidelines and Order Sets | Search by condition; applicability to the current patient; version and evidence grade | Card / table toggle; evidence chips; favorites |
+| 3.5 Guideline Detail | Step-by-step pathway with decision points; one-click order set; patient applicability check | Interactive flowchart; citations; related order sets |
+| 3.6 Diagnosis Support | Differential ranked with likelihood and supporting/contradicting findings (labeled); suggested tests to discriminate | Ranked list with evidence bars; Accept / Dismiss |
+| 3.7 Preventive Care Recommendations | Due and overdue items by guideline; bulk order or schedule; patient outreach handoff | Group by measure; due-date chips |
+| 3.8 Patient Risk Alerts | Risk scores (sepsis, readmission, deterioration) with contributing factors; trend over time; acknowledgment workflow | Factor contribution bars; trend sparkline; critical style |
+| 3.9 Rule Library and Alert Settings | Rule builder (conditions, actions, interruptiveness); test mode against sample patients; fire-rate simulation before publish; versioning | Rule logic preview; diff before publish; impact summary |
+| 3.10–3.15 Embedded components | Context-aware suppression (don't re-fire on the same encounter); one-click alternative orders; feedback on every alert ("Not helpful") | Consistent placement and tiered styling; inline evidence |
+
+**Additional acceptance criteria**
+
+- [ ] A rule in test mode reports how often it would have fired on seed patients before it can be published.
+- [ ] Every alert can be traced from the embedded component to its rule, its evidence, and its audit entry.

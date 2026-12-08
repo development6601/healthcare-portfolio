@@ -19,9 +19,10 @@ This is the page-by-page frontend blueprint for the CareSuite healthcare platfor
 ## How to read this blueprint
 
 1. **Start with the foundation documents.** They define everything shared by all pages, which module documents do not repeat.
-2. **Then read a module blueprint.** Each one follows the same eight sections: summary, page map, page specifications, end-to-end workflow, practical example script, mock data, feature coverage checklist, and acceptance criteria.
-3. **Use the flows document** to see how modules connect into one product and to run the guided scenarios.
-4. **Use the coverage matrix** to trace any source feature to the exact page(s) that implement it.
+2. **Then read a module blueprint.** Each one follows the same nine sections: summary, page map, page specifications, end-to-end workflow, practical example script, mock data, feature coverage checklist, acceptance criteria, and advanced capabilities.
+3. **Build every page at the advanced level.** Section 3 of a module says what a page contains; [foundation 09](foundation/09-advanced-experience-standard.md) and the module's section 9 say how deep it must go. No page ships as a simple CRUD screen.
+4. **Use the flows document** to see how modules connect into one product and to run the guided scenarios.
+5. **Use the coverage matrix** to trace any source feature to the exact page(s) that implement it.
 
 ## Foundation
 
@@ -35,6 +36,7 @@ This is the page-by-page frontend blueprint for the CareSuite healthcare platfor
 | 06 | [Authentication and global pages](foundation/06-auth-and-global-pages.md) | Sign-in, MFA challenge and setup, password recovery, session timeout, policy acknowledgement, step-up MFA, role-based Home, global search, notifications, tasks, profile, organization settings, system pages |
 | 07 | [Motion, animation, and visual polish](foundation/07-motion-and-animation.md) | Motion tokens, Motion for React setup, animation catalog for every component, signature animation per module, page choreography, visual-polish rules, reduced motion, performance |
 | 08 | [Responsive design for all devices](foundation/08-responsive-design.md) | Device matrix and breakpoints, shell behavior per device (including staff bottom navigation and visit room layouts), component responsive rules, page archetypes, complex screens per module, touch and input, responsive testing |
+| 09 | [Advanced experience standard](foundation/09-advanced-experience-standard.md) | The advanced level every page and component must reach: universal capabilities (live data, deep links, keyboard power, undo, audit, insight, personalization, collaboration, bulk, SLAs), per-archetype requirements, the UI quality bar, and shared component capabilities |
 
 ## Module blueprints
 
@@ -91,6 +93,7 @@ This is the page-by-page frontend blueprint for the CareSuite healthcare platfor
 - [ ] No page imports mock data directly; swapping the service layer for real APIs needs no page changes.
 - [ ] Every page animates as specified in foundation 07, including reduced-motion fallbacks, and holds 60fps.
 - [ ] Every page is fully functional from 320px phones to 2560px monitors, in portrait and landscape, as specified in foundation 08.
+- [ ] Every page meets the advanced level in foundation 09 (universal capabilities, archetype requirements, UI quality bar) and its row in the module's section 9, and the shared components expose the capabilities in foundation 03 section 10.
 
 ## Source note
 

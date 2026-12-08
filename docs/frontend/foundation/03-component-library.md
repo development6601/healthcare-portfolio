@@ -231,3 +231,45 @@ Avatar, name, credentials, specialty, and a credentialing status dot. Providers 
 - Color contrast AA; status always has text, not only color.
 - Live regions announce toasts and async results ("3 results found").
 - Minimum touch target of 44×44px in the Patient Portal and the Virtual Visit Room.
+
+---
+
+## 10. Advanced capabilities (required)
+
+Shared components carry the power features of the [Advanced Experience Standard](09-advanced-experience-standard.md), so every page gets them by configuration. A component is not done until it supports the capabilities below, on desktop and in its phone form, by keyboard and by touch.
+
+### DataTable
+
+| Capability | Behavior |
+|------------|----------|
+| Saved views | Tab strip above the toolbar. Built-in views come from the page spec (`views` prop: label, filters, sort). Users save the current search, filters, and sort as a named view ("+ Save view"), and delete their own views. Each tab shows a live count of matching rows. Views persist in `caresuite:v1:tables`. |
+| Multi-sort | Click sorts by one column (asc → desc → none). **Shift+click** adds or cycles a secondary sort; headers show the sort order number. Sorting is mirrored in the URL (`sort=status:asc,date:desc`). |
+| Column order | The "Columns" menu shows, hides, and **reorders** columns (Move up / Move down buttons, keyboard accessible). Order persists per table; "Restore default columns" resets visibility and order. |
+| Row expansion | Optional `renderExpanded(row)` adds an expand toggle per row (table) or a "Details" toggle per card (phones) that reveals an inline preview without leaving the list. |
+| Keyboard row navigation | When focus is on a row: `j` / `ArrowDown` next row, `k` / `ArrowUp` previous row, `Home` / `End` first and last row, `x` toggles selection, `Enter` opens the row, `→` / `←` expand and collapse. |
+| Select all matching | After selecting every row on the page, a banner offers "Select all N matching"; bulk actions then apply to the whole filtered set, and "Clear selection" undoes it. |
+| Totals footer | Columns may define `footer(rows)` to show a sum, average, or count of the filtered rows in a sticky footer row (table) or a summary strip (phones). |
+| Live rows | Rows that appear after the first load highlight for 3 seconds. |
+| Export | CSV, Excel, and PDF of the selected rows, or of all matching rows when nothing is selected, using the current column order. |
+
+### FilterBar
+
+Quick filter chips, filter popovers, "More filters", the phone "Filters (n)" sheet, removable chips, URL sync, and (for pages that need it) an **advanced filter builder** with field, operator, and value rows combined with AND.
+
+### KpiCard
+
+Count-up value, comparison delta, sparkline, **target with a progress bar** ("Target 85% · 91% of target"), an optional footnote ("As of 9:42 AM"), drill-down on click, and per-card loading and error states.
+
+### ChartCard
+
+Title, controls, legend below, **legend items that toggle series** when the chart supports it, an optional **insight line** (`Sparkles` icon plus one sentence, for example "ED visits up 18% vs last month"), "View as table", **"Download data (CSV)"**, and "Expand" to full screen.
+
+### Other components
+
+| Component | Advanced capabilities |
+|-----------|-----------------------|
+| `KanbanBoard` | WIP limits per column, column totals, aging chips, transition rules with an explanation on invalid drops, keyboard move and "Move to" menu |
+| `FormStepper` and wizards | Autosave draft and resume, conditional steps, review step with edit links, success screen with next actions |
+| `Timeline` / `ActivityFeed` | Filter by event type, field-level diffs (`DiffView`), live insert |
+| `CommandPalette` | Page-registered actions, recent records, favorites |
+| `Toast` | "Undo" action for reversible mutations; progress toasts for bulk actions with a partial-failure summary |

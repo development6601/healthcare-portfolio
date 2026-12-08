@@ -538,3 +538,29 @@ The Scenario Launcher seeds Laura Nguyen (`M123`) with an active Horizon PPO Gol
 - [ ] Appeals and grievances compute acknowledgement and resolution due dates, enforce the filing window, and cannot close without a determination and letter; an overturned claim appeal reprocesses the claim and sends a new ERA.
 - [ ] Every PHI view and change in this module writes an audit event; users without PHI permission see masked identifiers.
 - [ ] The Scenario Launcher runs "Prior Auth to Claim Payment" end to end (including the denial and appeal branch) without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** regulatory SLA clocks (urgent and standard prior auth, appeals, grievances) on every case; auto-adjudication rules with explanations; fraud, waste, and abuse flags (labeled "Predicted"); member accumulators (deductible, OOP) update on every adjudicated claim.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Payer Operations Dashboard | Auto-adjudication rate, PA turnaround, and SLA compliance with targets; medical loss ratio trend; pending inventory aging | KPI targets; aging chart with drill; insight strip |
+| 3.2 Members | Eligibility history; accumulators; care management flags; bulk ID card reissue | Saved views; row expansion with coverage; accumulator rings |
+| 3.3 Member Detail | Claims, authorizations, appeals, and accumulators in one view; communication history | Tabs with counts; accumulator rings; related-records rail |
+| 3.4 Insurance Plans | Plan comparison (benefits side by side); enrollment counts | Comparison table; card / table toggle |
+| 3.5 Plan Builder / Detail | Benefit configuration with cost-share tiers; effective dating and versioning; validation of conflicting rules | Diff before publish; impact summary; live member cost preview |
+| 3.6 Eligibility Verification | Real-time 270/271 simulation; batch verification; coverage discrepancies | Result chips; bulk progress |
+| 3.7 Claims Processing Queue | Pend reasons with routing; auto-adjudication explanation; FWA flags; bulk actions by pend reason | Group by pend reason; SLA chips; totals footer |
+| 3.8 Claim Adjudication | Line-by-line pricing with contract and benefit explanations; edits (NCCI, MUE); accumulator impact preview | Lines resolving in sequence; explanation disclosures; pre-finalize checklist |
+| 3.9 Prior Authorization Queue | Urgent vs standard SLA; auto-approval for criteria-met requests (labeled rule); bulk assign to reviewers | SLA countdown rings; group by urgency |
+| 3.10 Prior Authorization Review | Criteria checklist (medical necessity) with evidence links; peer-to-peer scheduling; decision letter generation | Three panes on desktop; evidence highlights; step-up MFA for denial |
+| 3.11 Appeals and Grievances | Regulatory clocks; case routing; outcome analytics | Kanban with aging; critical style on breach |
+| 3.12 Appeal / Grievance Case | Case timeline; independent reviewer assignment; decision letters; overturn tracking | Workspace with document preview; activity with diffs |
+
+**Additional acceptance criteria**
+
+- [ ] Every adjudicated claim line shows a plain-language explanation of its pricing and any edit that changed it.
+- [ ] Every prior auth, appeal, and grievance shows its regulatory clock and escalates visibly before breach.

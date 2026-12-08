@@ -206,5 +206,6 @@ Every module document follows the same structure so developers always know where
 6. **Mock data** — entities and seed records the module needs.
 7. **Feature coverage checklist** — every feature from the reference document, mapped to pages and components.
 8. **Acceptance criteria** — testable statements a reviewer can tick.
+9. **Advanced capabilities** — page-by-page advanced functionality and UI that every page must add on top of section 3, under the [Advanced Experience Standard](09-advanced-experience-standard.md).
 
 Shared behavior (tables, forms, modals, toasts, states) is defined once in [03-component-library.md](03-component-library.md) and is **not** repeated in module documents unless a module changes it.

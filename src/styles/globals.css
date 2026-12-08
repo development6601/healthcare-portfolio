@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './animations.css';
 
 @tailwind base;
 @tailwind components;
@@ -280,6 +281,29 @@
 
   .print-only {
     display: block !important;
+  }
+
+  /* When a print-root is present, hide the app chrome around it. */
+  body:has(.print-root) > *:not(.print-root):not(style):not(script) {
+    display: none !important;
+  }
+
+  body:has(.print-root) {
+    counter-reset: print-page;
+  }
+
+  .print-root {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+  }
+
+  .print-page-number::after {
+    counter-increment: print-page;
+    content: counter(print-page);
   }
 
   a {

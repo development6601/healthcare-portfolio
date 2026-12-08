@@ -586,3 +586,33 @@ The Scenario Launcher seeds Beatrice Bell at Step 1: appointment `APT-552301` at
 - [ ] Care plan goals with a 90-day follow-up are saved, shown on the Summary, and create a recall.
 - [ ] Closing an encounter after signing posts charges to `/app/rcm/charges`.
 - [ ] The Scenario Launcher runs "Clinic Visit Documentation" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** chart-wide search (find "A1C", "metformin", or "chest pain" across notes, results, and orders); chart access is audited with a reason prompt for out-of-care-team access; smart phrases and templates available in every free-text clinical field; every clinical list supports "Trend" and "Compare" views.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Clinician Home | Day plan with pre-visit readiness per patient (results back, care gaps, unsigned notes); predicted end-of-day workload; one-click "Start visit" opening chart, note, and scribe together | Timeline of the day with now line; readiness chips; insight strip (abnormal results, overdue signatures) |
+| 3.2 Clinical Inbox | Priority triage (critical results first); bulk sign normal results; delegate to team members with rules; AI-drafted patient result letter (labeled); SLA timers | Two-pane reader with `j`/`k`; group by type; result trend sparkline inside each item; swipe actions on phones |
+| 3.3 Patient Chart Search / My Patients | Search by name, MRN, DOB, problem, or medication; panels (my inpatients, today's schedule, followed patients); recently viewed | Rich patient cells with risk and allergy badges; row expansion with active problems and last vitals |
+| 3.4 Patient Chart shell and Summary | Configurable summary widgets; snapshot of problems, meds, allergies, vitals trends, care gaps, and upcoming items; chart-wide search; "What changed since last visit" diff | `PatientBanner` with condense animation; customizable summary grid; sparkline vitals; presence chip |
+| 3.5 Problems, History and Diagnoses | ICD-10 search with synonyms and favorites; problem-to-HCC mapping hints; resolve and reactivate with history; family history pedigree | Timeline view of problem onset and resolution; inline edit; diff history |
+| 3.6 Medications and Allergies | Medication reconciliation (outside sources vs chart) with accept/reject per item; interaction and duplicate-therapy checks on change; adherence from pharmacy fill data | Reconciliation side-by-side; medication timeline (start, dose changes, stop); allergy severity critical style |
+| 3.7 Clinical Notes list | Filter by author, type, encounter, and signed status; full-text search with highlights; addenda tracking; co-sign queue | Note preview drawer with `j`/`k`; unsigned badge counts; group by encounter |
+| 3.8 Note Editor | Autosave with version history; templates and smart phrases; pull-forward of vitals, results, and meds; CDS and diagnosis panels; ambient scribe draft insertion with per-section accept; pre-sign checklist (diagnosis linked, orders signed, time documented) | Resizable split panes; section navigator; "Saved 3s ago"; sign with step-up MFA; keyboard shortcuts overlay |
+| 3.9 Care Plans | Goals with measurable targets and progress from data (A1C trend vs target); interventions linked to orders; shared with care management | Goal progress rings; plan version compare; print patient-friendly plan |
+| 3.10 Lab and Imaging Results | Multi-analyte trend overlay with reference ranges; delta checks (significant change flags); result acknowledgement with patient notification | Chart that morphs between ranges; flowsheet / chart toggle; abnormal and critical styling; image viewer for imaging reports |
+| 3.11 Orders | Order sets and favorites; duplicate-order detection; CDS order-time checks; order status tracking across lab, imaging, and pharmacy; bulk discontinue | Order status pipeline per order; group by status; quick re-order |
+| 3.12 Prescriptions | e-Prescribe with formulary tier and cost estimate; prior-auth requirement detection; refill history; PDMP check (simulated) for controlled substances | Cost/tier chips; interaction alerts inline; sign with step-up MFA for controlled drugs |
+| 3.13 Vitals and Flowsheet | Early-warning score (NEWS2) computed per row; out-of-range highlighting; bulk entry for rounds; device import (simulated) | Sticky first column; trend charts per vital; color-coded score chips |
+| 3.14 Documents and Encounters Timeline | Unified timeline with type filters and zoom (day/month/year); document categories and tagging; scanned document OCR search (simulated) | Zoomable timeline; document preview with thumbnails; group by encounter |
+| 3.15 Note Templates and Order Sets | Template builder with sections, smart fields, and conditional blocks; usage analytics; versioning and approval | Live preview; diff before publish; drag to reorder sections |
+
+**Additional acceptance criteria**
+
+- [ ] "What changed since last visit" lists every new result, medication change, and problem change since the patient's previous encounter.
+- [ ] A note cannot be signed until the pre-sign checklist passes, and each failing item links to the field that needs attention.
+- [ ] Result trends overlay at least three analytes with their reference ranges and support comparison of any two dates.

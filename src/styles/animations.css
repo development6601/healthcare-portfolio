@@ -1,0 +1,340 @@
+/*
+ * CSS animations for Radix-driven overlays and interactive controls.
+ * Motion tokens: docs/frontend/foundation/07-motion-and-animation.md section 2. Only transform and
+ * opacity animate. Reduced motion (OS setting or the in-app preference, mirrored on
+ * <html data-reduce-motion>) swaps every movement for a plain opacity fade.
+ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Dropdowns, popovers, select menus: fade and scale 0.98 -> 1 from the trigger origin. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* Modal: fade in, scale 0.96 -> 1, rise 8px. Exit fades and scales to 0.98. */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* Right drawer. */
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Command palette: drops 8px and fades in. */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropzone: dashed border "marching" at 1s per cycle (SVG stroke only). */
+@keyframes march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+/* Top loading bar. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+/* Skeleton shimmer: a highlight sweeps left to right. */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* New table rows and cards: a tint that fades out over 3s. Opacity only. */
+@keyframes row-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.row-flash > td,
+.row-flash {
+  position: relative;
+}
+
+.row-flash > td::before,
+.row-flash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--primary-100);
+  animation: row-flash 3s ease-out forwards;
+}
+
+html[data-reduce-motion='true'] .animate-pop-in,
+html[data-reduce-motion='true'] .animate-modal-in,
+html[data-reduce-motion='true'] .animate-drawer-in,
+html[data-reduce-motion='true'] .animate-drop-in {
+  animation-name: fade-in;
+}
+
+html[data-reduce-motion='true'] .animate-pop-out,
+html[data-reduce-motion='true'] .animate-modal-out,
+html[data-reduce-motion='true'] .animate-drawer-out {
+  animation-name: fade-out;
+}
+
+html[data-reduce-motion='true'] .animate-march,
+html[data-reduce-motion='true'] .animate-shimmer,
+html[data-reduce-motion='true'] .animate-bar-grow {
+  animation: none;
+}
+
+/* Buttons: hover lift (primary only), press scale 0.97 in 80ms. Off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion='true']) .btn-press:not(:disabled):active {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+  }
+
+  html:not([data-reduce-motion='true']) .btn-lift:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-primary);
+  }
+
+  html:not([data-reduce-motion='true']) .btn-lift:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+/* Interactive cards: lift 2px with a medium shadow on hover (120ms). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion='true']) .card-lift {
+    transition-property: transform, box-shadow;
+    transition-duration: 120ms;
+  }
+
+  html:not([data-reduce-motion='true']) .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Accordion panels: height 200ms. Radix exposes the measured height as a CSS variable. */
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.accordion-content[data-state='open'] {
+  animation: accordion-down 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.accordion-content[data-state='closed'] {
+  animation: accordion-up 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html[data-reduce-motion='true'] .accordion-content[data-state] {
+  animation: none;
+}
+
+/* Toasts: slide 16px and fade in, swipe to dismiss, progress line for the auto-dismiss timer. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes toast-swipe-out {
+  from {
+    opacity: 1;
+    transform: translate(var(--radix-toast-swipe-end-x), var(--radix-toast-swipe-end-y));
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+      calc(var(--radix-toast-swipe-end-x) * 2),
+      calc(var(--radix-toast-swipe-end-y) * 2)
+    );
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-root[data-state='open'] {
+  animation: toast-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toast-viewport[data-placement='bottom'] .toast-root[data-state='open'] {
+  animation-name: toast-in-up;
+}
+
+.toast-root[data-state='closed'] {
+  animation: toast-out 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.toast-root[data-swipe='move'] {
+  transform: translate(var(--radix-toast-swipe-move-x), var(--radix-toast-swipe-move-y));
+}
+
+.toast-root[data-swipe='cancel'] {
+  transform: translate(0, 0);
+  transition: transform 200ms ease-out;
+}
+
+.toast-root[data-swipe='end'] {
+  animation: toast-swipe-out 120ms ease-out forwards;
+}
+
+.toast-progress {
+  transform-origin: left;
+  animation: toast-progress var(--toast-duration) linear forwards;
+}
+
+/* Radix pauses the dismiss timer while the viewport is hovered or focused; the line pauses with it. */
+.toast-viewport:hover .toast-progress,
+.toast-viewport:focus-within .toast-progress {
+  animation-play-state: paused;
+}
+
+html[data-reduce-motion='true'] .toast-root[data-state='open'] {
+  animation-name: fade-in;
+}
+
+html[data-reduce-motion='true'] .toast-root[data-swipe='cancel'] {
+  transition: none;
+}
+
+html[data-reduce-motion='true'] .toast-progress {
+  display: none;
+}

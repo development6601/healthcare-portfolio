@@ -409,3 +409,29 @@ The Scenario Launcher seeds Frank Garcia (49 M, Horizon Choice PPO, member `M447
 - [ ] Denials move across the board by stage with guarded transitions; deadlines show warning and overdue styles; the appeal builder produces a letter packet and creates follow-up tasks in My Tasks.
 - [ ] Every report renders a chart and a table, filters by period, entity, payer, and provider, drills down, and exports.
 - [ ] The Scenario Launcher runs "Claim from Visit to Payment" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** denial-risk prediction on every claim before submission (labeled "Predicted"); work queues prioritized by dollars at risk and timely-filing deadlines; currency totals on every list; every claim shows its full lifecycle across modules (visit, charges, submission, 277CA, 835, posting, statement).
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 RCM Dashboard | Days in A/R, clean-claim rate, denial rate, and net collection rate with targets and comparison; cash forecast for 30 days; top denial reasons with dollar impact | KPI targets with progress; waterfall from charges to collections; insight strip with actions |
+| 3.2 Insurance Verification | Batch eligibility for tomorrow's schedule; coverage discovery for self-pay patients (simulated); benefit details (copay, deductible met, OOP); re-verify on change | Bulk progress toast; result chips; row expansion with benefits |
+| 3.3 Charge Capture | Charge lag tracking; missing-charge detection; code validation (NCCI edits, modifier hints); bulk release | Totals footer; inline edit with validation; aging chips |
+| 3.4 Claims Worklist | Scrubber with rule explanations and one-click fixes; denial-risk score; timely-filing countdowns; group by payer; bulk submit with partial-failure summary | Saved views with counts and dollar totals; risk chips; keyboard triage |
+| 3.5 Claim Editor / Detail | Line-level edits with live scrubber; attachments (PWK); claim history with diffs; secondary claim creation | Workspace with live validation rail; sticky Submit; lifecycle pipeline |
+| 3.6 Claim Submission and Tracking | Batch tracking (999/277CA/835) with rejection reasons; auto-resubmission of corrected claims; clearinghouse status | Animated acknowledgement timeline; batch progress; drill to claims |
+| 3.7 Payment Posting | Auto-posting of ERAs with exceptions queue; unapplied cash tracking; deposit reconciliation | Totals footer; exception chips; split view ERA vs ledger |
+| 3.8 ERA Posting Detail | Line-level CARC/RARC explanations in plain language; underpayment detection vs contract (simulated); route to denials | Line expansion; variance highlighting; activity |
+| 3.9 Patient Statements | Statement cycles; e-statement vs paper preference; dunning cadence; payment plan status | Statement preview; cycle timeline; bulk send progress |
+| 3.10 Denial Management | Root-cause categories with dollar impact; appeal deadline countdowns; assign by rules; prevention insights back to front-end processes | Kanban by stage with WIP limits and totals; aging chips; group by reason |
+| 3.11 Denial / Appeal Workspace | AI-drafted appeal letter (labeled) with cited documentation; attachment checklist; outcome tracking | Split workspace; document preview; pre-submit checklist |
+| 3.12 Revenue and Financial Reports | Payer mix, collections, A/R aging, and denial trends with drill-down; comparison periods; scheduled packs; narrative summary | Drill chain with breadcrumbs; chart / table toggle; export |
+
+**Additional acceptance criteria**
+
+- [ ] Every worklist sorts by dollars at risk and filing deadline by default, and totals match the filtered rows.
+- [ ] A claim's lifecycle pipeline shows the same status in Practice Claims, RCM, Payer Management, and the Patient Portal.

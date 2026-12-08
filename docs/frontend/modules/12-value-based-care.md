@@ -523,3 +523,27 @@ Persona switches are noted per step. The Scenario Launcher resets the attributio
 - [ ] The "AWV + HCC Opportunity Cycle" scenario runs end to end (AWV 42.0% to 67.0%, RAF capture 96.0% to 96.5%) without dead ends, including role switches to care manager, physician, and coder.
 - [ ] Executives see aggregates only, physicians see their own attributed patients, and patient identifiers are masked for roles without PHI permission.
 - [ ] Every status uses the shared vocabulary, critical states use the critical badge or banner (never plain red text), and each header, modal, and form has at most one primary button.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** shared-savings projection updates as quality, cost, and risk scores change ("what-if" modeling); entity scoping (TIN-level access) enforced on every number; benchmark comparisons on every financial metric.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 ACO Performance Dashboard | Shared-savings projection with what-if sliders (quality score, PMPM trend); benchmark vs actual; top opportunities by dollar impact | Gauges; PMPM waterfall; what-if panel; insight strip |
+| 3.2 ACO Entities, TINs and Participants | Participant performance ranking; leakage by TIN; contract terms | Nested drill on phones; sparklines; comparison table |
+| 3.3 ACO Entity Detail | Entity scorecard; attributed lives trend; provider-level drill | Scorecard header with targets; tabs with counts |
+| 3.4 Patient Attribution | Attribution changes month over month with reasons; prospective vs retrospective; unattributed patient recovery | Change chips; group by reason; bulk outreach |
+| 3.5 HCC and Risk Adjustment | Suspected HCCs with evidence (labeled AI); RAF score projection; recapture rate | RAF gauges; evidence disclosure; priority sorting by RAF impact |
+| 3.6 Patient HCC Review | Evidence from notes, labs, and meds per suspected condition; accept, reject, or query provider; documentation guidance | Split workspace with evidence highlights; pre-submit checklist |
+| 3.7 Quality Measure Tracking | Measure performance vs thresholds; patients needed per measure; projected year-end score | Threshold markers; gauges; drill to patients |
+| 3.8 Care Gap and Opportunity Worklist | Combined value score (quality, RAF, cost); bulk assign and outreach; AWV scheduling | Group by opportunity type; value chips; keyboard triage |
+| 3.9 Cost and Utilization | PMPM by service category with benchmarks; high-cost claimants; avoidable ED and readmission analysis | Waterfall and treemap; drill to claims; annotations |
+| 3.10 ACO Performance Reports | Report packs per entity; comparison periods; scheduled delivery; narrative summary | Drill chain; chart / table toggle; export |
+
+**Additional acceptance criteria**
+
+- [ ] The what-if panel updates the shared-savings projection instantly and resets to actuals.
+- [ ] Users scoped to specific TINs never see numbers from other entities on any page, export, or report.

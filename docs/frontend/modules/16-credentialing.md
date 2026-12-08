@@ -419,3 +419,26 @@ The Scenario Launcher resets Dr. Emily Evans to "not yet in the system". Persona
 - [ ] Reports render a chart and a table, filter by facility, specialty, payer, and status, drill down, and export to PDF, Excel, and CSV; the Ready-to-Bill matrix matches the roster.
 - [ ] Every view and change of credentialing data writes an audit event; SSN and DOB are masked for users without PHI permission.
 - [ ] The Scenario Launcher runs "New Provider Onboarding" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** credential status drives the `ProviderPicker` lock rule everywhere in real time; expiry countdowns on every license and certification; automated primary-source verification (simulated) with evidence snapshots; the provider's time-to-revenue (days until enrolled with all payers) tracked per provider.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Credentialing Dashboard | Pipeline by stage with average days; expirations in the next 30/60/90 days; time-to-revenue impact | Pipeline funnel; KPI targets; insight strip |
+| 3.2 Provider Roster | Status, expiry, and enrollment filters; bulk reminders; completeness score | Saved views; expiry chips; row expansion |
+| 3.3 Provider Onboarding | CAQH import (simulated) to prefill; document checklist with OCR (simulated); draft autosave; duplicate NPI check | Conditional steps; live checklist rail; success with next actions |
+| 3.4 Provider Credential File | Complete packet with verification evidence; committee decision workflow; recredentialing cycle | Tabs with counts; document preview; activity with diffs |
+| 3.5 Licenses and Certifications | Multi-state tracking; auto-verification on renewal; expiry escalation chain | Countdown chips; group by state; calendar view |
+| 3.6 Primary-Source Verification Queue | Batch verification; evidence snapshots with timestamps; exception handling | Group by source; SLA chips; bulk progress |
+| 3.7 Payer Enrollment Tracker | Enrollment status per payer with follow-up cadence; effective dates; revenue at risk while pending | Matrix (provider × payer); aging chips; Kanban |
+| 3.8 Renewal Alerts | Escalation tiers; bulk notify; auto-created tasks | Critical style on expired; countdown rings |
+| 3.9 Credentialing Reports | Cycle time, expirations, and enrollment reports; scheduled delivery | Drill chain; export |
+
+**Additional acceptance criteria**
+
+- [ ] Changing a provider's status locks or unlocks them in every scheduler immediately, with the reason shown.
+- [ ] Every verification stores an evidence snapshot with source and timestamp.

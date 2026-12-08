@@ -520,3 +520,28 @@ The Scenario Launcher signs out the current user and seeds Grace Hall (care mana
 - [ ] The weekly review lists anomalies by rule; every item can be marked reviewed, sent for justification, or escalated; sign-off is blocked until all items have a disposition.
 - [ ] The HIPAA Center shows safeguards with linked evidence, a risk heatmap and register, policy acknowledgement, training tracking, BAAs with expiry, and an incident log with breach determination and notification deadlines.
 - [ ] The Scenario Launcher runs "Secure PHI Access" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** every security change requires step-up MFA and writes a tamper-evident audit entry (simulated hash chain); anomaly detection on access patterns (labeled "Predicted"); compliance posture score that updates as controls change.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Security and Compliance Dashboard | Posture score with contributing controls; risky access trends; open findings with due dates | Score ring; insight strip; drill to findings |
+| 3.2 Users | Risk score per user (dormant, excessive privilege, MFA missing); bulk deactivate; last sign-in | Saved views; risk chips; row expansion with roles |
+| 3.3 User Detail | Effective permissions explained (which role grants what); session list with revoke; access history | Permission tree; activity with diffs |
+| 3.4 Roles and Permission Matrix | Compare two roles; separation-of-duties conflict detection; impact preview before save | Matrix with sticky axes; pending-changes highlight; accordion on phones |
+| 3.5 Authentication Policies | Policy simulation ("42 users would be forced to reset"); staged rollout | Impact summary; diff before save |
+| 3.6 MFA Policy and Enrollment Status | Enrollment campaign with reminders; factor mix; exemptions with expiry | Progress funnel; countdown chips |
+| 3.7 Patient Data Privacy | Consent management; disclosure accounting; restricted-record (VIP) handling | Masking preview; tabs with counts |
+| 3.8 Audit Logs and Access Tracking | Natural-language filters; patient access report; anomaly flags; export with integrity hash | Live rows; stacked diff on phones; virtualized list |
+| 3.9 Access Reviews | Campaigns with reviewer assignment; bulk certify or revoke; reminders | Progress rings; keyboard triage |
+| 3.10 Break-Glass Events | Mandatory post-hoc review with SLA; justification analysis | Critical style; SLA countdowns |
+| 3.11 HIPAA Compliance Center | Control library with evidence; risk assessment workflow; policy attestation tracking | Control status heat map; evidence preview |
+
+**Additional acceptance criteria**
+
+- [ ] The permission matrix blocks saving a change that creates a separation-of-duties conflict and explains it.
+- [ ] Every security change asks for step-up MFA and appears in the audit log with before and after values.

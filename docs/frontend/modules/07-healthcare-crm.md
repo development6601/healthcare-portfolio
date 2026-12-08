@@ -606,3 +606,28 @@ The Scenario Launcher seeds the 39 other referrals of batch `CMP-0042` and Hanna
 - [ ] Campaign Performance shows the funnel, conversion rate, average time-to-schedule, A/B comparison, and a recipients table with call-back flags.
 - [ ] The survey builder creates and publishes surveys; the NPS dashboard, responses, and trends update after a demo survey is submitted; detractors (score ≤ 6) create tasks and appear in the Detractor follow-up queue.
 - [ ] The Scenario Launcher runs "Referral Conversion Campaign" end to end, ending with 40 referrals, 28 scheduled, 70.0% conversion, and 12 flagged for call-back.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** engagement score and next-best-action on every relationship (labeled "Predicted"); consent and channel preferences enforced on every outreach (blocked sends explain why); unified communication history across SMS, email, call, portal, and letters.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 CRM Dashboard | Referral leakage and conversion with targets; campaign ROI; NPS trend with comparison; at-risk relationships | Funnel with drill; KPI targets; insight strip with actions |
+| 3.2 Patient Relationships | Segments with live counts; engagement score; churn risk; bulk add to campaign | Saved views; score chips; row expansion with last touch and next action |
+| 3.3 Relationship Profile (360°) | Journey timeline across all modules; preferences and consents; household and caregiver links; next-best-action | 360° header with score ring; related-records rail; activity with filters |
+| 3.4 Communications Hub | Omnichannel inbox with routing and SLAs; templates with merge fields; AI-drafted replies (labeled); call logging with outcomes | Two-pane conversation workspace; SLA chips; channel icons |
+| 3.5 Referrals | Leakage detection (referred out of network); auto-assignment; SLA from referral to scheduled; bulk call-back list | Kanban with WIP limits and aging; board / table toggle; group by specialty |
+| 3.6 Referral Detail | Closed-loop tracking (scheduled, seen, report received); document exchange with the specialist; reminder cadence | Status pipeline with next step; document preview; activity |
+| 3.7 Follow-up Tasks | Task cadences and templates; workload balancing; overdue escalation; bulk reassign | Group by owner; SLA chips; inline edit |
+| 3.8 Campaigns | Campaign calendar; status and performance at a glance; clone campaign | Card / table toggle; sparklines; calendar view |
+| 3.9 Campaign Builder | Audience builder with live count; A/B variants; send-time optimization (simulated); consent and frequency-cap checks; draft autosave | Preview panel per channel and device; live audience counter; conditional steps |
+| 3.10 Campaign Performance | Attribution to appointments and revenue; A/B results with significance; cohort follow-through | Animated funnel; variant comparison; drill to recipients |
+| 3.11 Feedback and Satisfaction | Sentiment and topic analysis of comments (labeled AI); detractor recovery workflow; NPS by location and provider | NPS gauge; topic chips; service recovery board |
+
+**Additional acceptance criteria**
+
+- [ ] No outreach is sent to a patient whose consent or channel preference forbids it, and the builder shows how many were excluded and why.
+- [ ] Campaign results attribute scheduled appointments back to the campaign and variant.

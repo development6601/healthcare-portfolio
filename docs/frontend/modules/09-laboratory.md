@@ -454,3 +454,29 @@ The seeded record carries fixed timestamps so the TAT views match the source exa
 - [ ] Laboratory Reports render the patient report preview with signatures and flags, and TAT/operations charts with drill-down and export.
 - [ ] The seeded specimen `LAB-78421` shows the draw at 8:10 AM and the verified CBC at 9:45 AM across Orders, Tracking, Result Review, and Reports.
 - [ ] The Scenario Launcher runs "Blood Test Order to Result" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** turnaround-time (TAT) tracking for every specimen with stage timers; chain of custody for every specimen movement; delta checks and auto-verification rules (labeled "Rule"); analyzer status simulation (online, QC due, down).
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Lab Dashboard | TAT by stage and priority with targets; analyzer status; specimens at risk of TAT breach; QC failures | TAT heat map by hour; KPI targets; TV mode for the lab |
+| 3.2 Test Catalog | Search by name, LOINC, and synonym; reference ranges by age and sex; usage analytics | Saved views; row expansion with ranges; favorites |
+| 3.3 Test / Panel Editor | Reference range builder by age/sex; auto-verification rules; versioning with approval | Live preview of result display; diff before publish |
+| 3.4 Test Orders | Priority (STAT, routine) with TAT countdown; duplicate-order detection; add-on tests to existing specimens | SLA chips; group by priority; live insert |
+| 3.5 Specimen Collection | Collection route planning by ward; label printing; missed-collection tracking | Route list with progress; scan feedback |
+| 3.6 Accessioning Station | Batch accessioning by scan; specimen rejection with reason (hemolyzed, insufficient); chain of custody | Large scan field; green flash and shake; batch counter |
+| 3.7 Specimen Tracking Detail | Chain of custody timeline; storage location; aliquots; TAT per stage | Animated specimen pipeline; stage timers |
+| 3.8 Bench and Analyzer Worklists | Analyzer load balancing; QC status gating (no results while QC failed); rerun tracking | Analyzer status tiles; group by analyzer; keyboard triage |
+| 3.9 Result Entry and Verification | Delta checks against prior results; auto-verification for normal results; critical detection; bulk verify normal | Analyte cards on phones; flag chips; pre-verify checklist |
+| 3.10 Result Review Detail | Prior result comparison; interpretive comments library; amended result workflow with reason | Trend sparklines; diff for amended results; activity |
+| 3.11 Critical Value Log | Call-back timer with escalation chain; read-back confirmation; compliance rate | Countdown rings; critical style; compliance KPI |
+| 3.12 Laboratory Reports | TAT, volume, rejection rate, and QC reports with drill-down; scheduled delivery | Drill chain; chart / table toggle; export |
+
+**Additional acceptance criteria**
+
+- [ ] A result cannot be verified on an analyzer whose QC has failed, and the reason is shown.
+- [ ] Every critical value has a documented call-back within the configured time, or it escalates visibly.

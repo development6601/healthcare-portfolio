@@ -444,3 +444,27 @@ Supporting capabilities from the source examples: shared filter bar, drill-down,
 - [ ] The pack builder generates a PDF and an Excel workbook containing the selected sections, with patient-level detail excluded by default.
 - [ ] Data Refresh Status lists 5 marts with last refresh times; Run now advances through stages; a simulated failure marks dependent dashboards as stale.
 - [ ] The Scenario Launcher runs "Monthly Performance Pack" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype (section 3.11, Reports and analytics, applies to every page). The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** a shared metric dictionary (definition, formula, owner, refresh time) available from every metric's info icon; anomaly detection on every time series (labeled); global filters (date range, comparison, facility) that persist across analytics pages; every chart supports shared-element drill-down to a drawer.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Executive Overview | Balanced scorecard across clinical, financial, operational, and quality; anomaly callouts; narrative monthly summary (labeled AI) | Scorecard with targets; insight strip; presentation mode |
+| 3.2 Clinical Performance | Outcomes (mortality, readmissions, LOS) risk-adjusted vs expected; drill to service line and provider | Observed vs expected charts; funnel plots; drill chain |
+| 3.3 Financial Performance | Revenue, cost, and margin by service line; budget vs actual variance; forecast | Waterfall; variance chips; annotations |
+| 3.4 Population Analytics | Risk distribution, utilization, and cost trends; cohort comparison | Pyramid and trend charts; cohort selector |
+| 3.5 Quality Measure Reports | Measure trends vs benchmarks; provider and site variation | Threshold markers; variation charts |
+| 3.6 Provider Performance | Peer comparison with case-mix adjustment; productivity and quality composite; private vs shared views | Scatter plot with quadrants; scorecards |
+| 3.7 Operational Reports | Throughput, wait times, and capacity; hour-of-day patterns | Heat maps; drill to lists |
+| 3.8 Report Library, Builder, Schedules, Exports | Drag-and-drop builder (measures, dimensions, filters, visualization); calculated fields; scheduled delivery; version history; sharing with permissions | Live preview while building; step sheets on phones; template gallery |
+| 3.9 Action Items | Actions created from insights with owners and due dates; impact tracking after completion | Kanban with aging; link back to the source chart |
+| 3.10 Data Refresh Status | Per-source freshness and SLA; failed loads with retry; data quality checks | Status tiles; freshness chips; timeline of loads |
+
+**Additional acceptance criteria**
+
+- [ ] Every metric shows its definition, and the same metric has the same value on every page that shows it.
+- [ ] A report built in the builder can be saved, scheduled, shared, and reopened with the same filters.

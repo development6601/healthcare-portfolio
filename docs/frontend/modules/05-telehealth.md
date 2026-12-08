@@ -468,3 +468,29 @@ Persona switches are noted per step. The Scenario Launcher seeds David Dunn (67 
 - [ ] A threshold breach creates an RPM alert, a notification, a CDSS patient risk alert, and a Care Management task; critical alerts use the critical badge and stay pinned until acknowledged.
 - [ ] Follow-ups auto-book 7 days out when requested, appear in Follow-up Management and the portal, and become Overdue when missed.
 - [ ] The Scenario Launcher runs the "Virtual Follow-up with RPM" scenario end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** simulated connection-quality engine (bandwidth, packet loss, reconnects) feeding every video surface; RPM readings stream through the mock engine and trigger alert rules in real time; visit time is tracked automatically for billing.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Telehealth Dashboard | Live visits in progress with connection health; provider utilization; RPM alerts needing review; virtual no-show tracking | Live tiles with quality bars; insight strip; TV mode |
+| 3.2 Virtual Appointment Scheduler | Interpreter and caregiver booking with the visit; state licensure check (provider licensed in the patient's state); device-check status per patient | Conflict explanations; licensure lock badges; availability shading |
+| 3.3 Virtual Waiting Room | Live arrivals with device-check results and wait time; pre-visit intake completeness; "Running late" message to all waiting patients; reorder queue | Arrival animation; wait-time rings; readiness chips |
+| 3.4 Pre-visit Device Check | Network speed test (simulated); background blur and lighting check; troubleshooting guidance per failure; fallback to phone audio | Animated meters; step results with retry; friendly failure states |
+| 3.5 Virtual Visit Room | Live captions and transcript (simulated); ambient scribe hand-off; in-visit orders and e-prescribe; screen share with annotation; interpreter three-way; reconnect with state recovery; visit timer for billing | Glass controls that auto-hide; speaking ring; draggable PiP; panels as sheets on phones; reconnect overlay |
+| 3.6 Visit History | Filters by provider, outcome, and duration; quality metrics per visit (drops, average bitrate); recording consent log | Row expansion with summary; quality chips; saved views |
+| 3.7 Consultation Notes and Visit Summary | Transcript-to-note draft (labeled AI); time attestation; patient summary auto-sent to portal | Split transcript and note; diff of AI draft vs signed note |
+| 3.8 RPM Dashboard | Rule-based alert triage (thresholds, trends, missed readings); patient adherence (days with readings this month for billing); bulk acknowledge | Streaming readings with live dots; sparkline per patient; group by alert severity |
+| 3.9 RPM Patient Detail | Threshold personalization per patient; trend analysis with annotations (medication changes); billing readiness (16-day rule, time minutes) | Multi-metric chart with target bands; annotations; progress rings for billing criteria |
+| 3.10 RPM Enrollment | Eligibility check from problems and payer; device assignment and shipping tracking (simulated); consent capture | Conditional steps; live summary rail; success with next actions |
+| 3.11 Follow-up Management | Auto-created follow-ups from visit plans; overdue escalation; bulk scheduling | SLA chips; board / table toggle |
+| 3.12 Patient entry — My Virtual Visits | One-tap join with device pre-check; reschedule; visit summaries | Join countdown; device status |
+
+**Additional acceptance criteria**
+
+- [ ] A simulated network drop in the visit room shows the reconnect overlay and restores chat, notes, and panels without data loss.
+- [ ] RPM billing readiness (days with readings and minutes) matches across the RPM dashboard, patient detail, and Care Management.

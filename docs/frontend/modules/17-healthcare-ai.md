@@ -514,3 +514,28 @@ Human oversight across all seven features: conventions section, 3.11 AI Governan
 - [ ] Data Analysis shows narrative, chart, table, the underlying query, and assumptions, suppresses small cells, and can save to Analytics or create an action item.
 - [ ] Governance lists model cards, usage, and a filterable Human Review Log with diffs; policy changes require a reason and are audited.
 - [ ] The Scenario Launcher runs "Ambient Note + Coding Assist" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** every AI output carries a label, a confidence indicator, its source evidence (linked to the exact transcript line, note, or lab), and feedback controls; human-in-the-loop is mandatory (nothing AI-generated is filed, sent, or billed without acceptance); model cards and usage metrics feed AI Governance; all AI is simulated with streamed responses.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 AI Hub | Usage, time saved, acceptance rate, and override rate per capability; recent AI activity | KPI targets; capability cards with sparklines |
+| 3.2 AI Documentation Sessions | Session quality (edit distance between draft and signed note); filters by provider and specialty | Saved views; quality chips |
+| 3.3 Ambient Scribe Session | Speaker diarization; real-time draft with per-section accept; source highlighting (click a sentence to see the transcript line); specialty templates | Reactive waveform; streaming text with caret; split transcript and note |
+| 3.4 AI Clinical Assistant | Patient-context grounding; cited answers; follow-up suggestions; save answer to note | Streaming answers; thinking shimmer; citation chips |
+| 3.5 Coding Assistance Queue | Prioritized by revenue impact and confidence; bulk accept high-confidence suggestions with review sample | Confidence chips; group by encounter type |
+| 3.6 Coding Review | Code suggestions with evidence; HCC and E/M level reasoning; compliance checks | Accept fly-in; evidence highlights; pre-finalize checklist |
+| 3.7 Patient Risk Prediction | Model explanations (top factors); calibration and performance metrics; what-if factor changes | Factor contribution bars; risk trend |
+| 3.8 AI Clinical Insights Feed | Prioritized insights with actions; snooze and dismiss feedback that tunes the feed | Feed with live insert; InsightCards |
+| 3.9 Automated Patient Support | Intent analytics; handoff-to-human rate; conversation review with corrections | Conversation workspace; intent chips |
+| 3.10 Healthcare Data Analysis | Natural-language query to chart (simulated); generated SQL/explanation preview; save to report library | Query bar with suggestions; chart preview; save action |
+| 3.11 AI Governance | Model registry with versions; bias and drift monitoring; approval workflow; audit of AI decisions | Model cards; drift charts with thresholds; activity |
+
+**Additional acceptance criteria**
+
+- [ ] Every AI suggestion links to its evidence and cannot be filed or billed without explicit acceptance.
+- [ ] Acceptance and override rates shown in AI Governance match the actions taken on the other AI pages.

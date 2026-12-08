@@ -2,7 +2,7 @@ import containerQueries from '@tailwindcss/container-queries'
 import type { Config } from 'tailwindcss'
 import viewport from './tailwind-plugins/viewport'
 import { SCREENS } from './src/config/breakpoints'
-import { cssEase, duration, ease, toMs } from './src/motion/tokens'
+import { cssEase, duration, EXIT_FACTOR, ease, toMs } from './src/motion/tokens'
 
 /**
  * Resolves a CSS variable as a Tailwind color that also supports opacity modifiers
@@ -184,6 +184,38 @@ export default {
       maxWidth: {
         staff: 'var(--content-max-staff)',
         portal: 'var(--content-max-portal)',
+        'modal-xs': '400px',
+        'modal-sm': '480px',
+        'modal-md': '640px',
+        'modal-lg': '880px',
+        'modal-xl': '1120px',
+        'drawer-sm': '400px',
+        'drawer-md': '560px',
+        'drawer-lg': '720px',
+        palette: '640px',
+      },
+      zIndex: {
+        sticky: '20',
+        overlay: '50',
+        popover: '60',
+        tooltip: '70',
+        toast: '80',
+      },
+      // Keyframes live in src/styles/animations.css so reduced motion can swap them.
+      animation: {
+        'fade-in': `fade-in ${toMs(duration.base)}ms ${cssEase(ease.standard)} both`,
+        'fade-out': `fade-out ${toMs(duration.base * EXIT_FACTOR)}ms ${cssEase(ease.exit)} both`,
+        'tip-in': `fade-in ${toMs(duration.fast)}ms ${cssEase(ease.standard)} both`,
+        'pop-in': `pop-in ${toMs(duration.base)}ms ${cssEase(ease.standard)} both`,
+        'pop-out': `pop-out ${toMs(duration.fast)}ms ${cssEase(ease.exit)} both`,
+        'modal-in': `modal-in ${toMs(duration.moderate)}ms ${cssEase(ease.emphasized)} both`,
+        'modal-out': `modal-out ${toMs(duration.moderate * EXIT_FACTOR)}ms ${cssEase(ease.exit)} both`,
+        'drawer-in': `drawer-in ${toMs(duration.moderate)}ms ${cssEase(ease.emphasized)} both`,
+        'drawer-out': `drawer-out ${toMs(duration.moderate * EXIT_FACTOR)}ms ${cssEase(ease.exit)} both`,
+        'drop-in': `drop-in ${toMs(duration.base)}ms ${cssEase(ease.standard)} both`,
+        march: 'march 1s linear infinite',
+        shimmer: 'shimmer 1.4s linear infinite',
+        'bar-grow': `bar-grow 4s ${cssEase(ease.standard)} both`,
       },
     },
   },

@@ -490,3 +490,38 @@ Persona switches are noted per step. The Scenario Launcher seeds Aaron Adams at 
 - [ ] Invoices support itemized and package billing, discounts with approval, payments, finalisation, printing, portal sharing, and claim creation.
 - [ ] Every report renders a chart and a table, supports the date range and filters, drills down, and exports to PDF/Excel/CSV.
 - [ ] The Scenario Launcher runs the "Emergency Admission to Discharge" scenario end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** live census engine (admissions, transfers, discharges, and ER arrivals update every board, badge, and KPI within one refresh); length-of-stay prediction on every admitted patient (labeled "Predicted"); hospital-wide "Command center" presentation mode; comments and `@mentions` on admissions, discharges, and invoices.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 HMS Dashboard | Compare census and occupancy to yesterday and the same day last week; capacity forecast for the next 24/48/72h (expected admissions minus predicted discharges); bottleneck insights ("Med-Surg B at 96%, 3 discharges pending billing clearance") with one-click actions; widget customization | Command-center TV mode with auto-rotating panels; occupancy heat strip by ward and hour; animated census counter; per-widget "Updated" captions |
+| 3.2 Patient Registry | Saved views with counts; advanced filter builder; duplicate-candidates view with match score; merge workflow with field-by-field pick; "Select all matching" bulk print of ID labels | Row expansion with allergies, active admission, and next appointment; completeness meter cells; favorites star; recently viewed strip |
+| 3.3 Register Patient | Autosave draft and resume; insurance card OCR (simulated) that fills payer, member ID, and group; address autocomplete (mock); real-time duplicate score while typing; eligibility check inline | Live summary rail with completeness ring; photo capture with crop; wristband and ID card preview that updates as fields change; success screen with "Admit", "Book OPD", "Print wristband" |
+| 3.4 Patient Profile | Unified journey timeline across ER, OPD, IPD, labs, pharmacy, and billing with type filters; related-records rail (EHR, claims, care plan); field-level change history; merge/unmerge history | Header with risk, allergies, and care gaps; tab counts; edit-in-place sections; face sheet print; presence chip |
+| 3.5 OPD Appointments | Live queue with predicted wait time per department; no-show risk score per appointment; overbooking rules; waitlist auto-offer when a slot frees; bulk reschedule when a doctor is unavailable | Calendar and queue split view; wait-time rings; token display (TV mode) for the waiting area; drag-reschedule with conflict explanation |
+| 3.6 Admissions | Kanban by status with WIP limits per stage; ER boarding time SLA chips; transfer requests between wards with approval; group by department or attending | Board / table toggle; aging chips; "3 new arrivals · Show" pill; swimlanes by priority |
+| 3.7 New Admission | Bed recommendation ranked by type, isolation, gender policy, and proximity to the care team; pre-admission checklist; package suggestion from diagnosis; draft autosave | Interactive mini bed map in the bed step; live cost estimate rail; conditional steps (isolation, insurance pre-auth) |
+| 3.8 Admission Detail | Predicted discharge date with confidence; daily care milestones; inter-ward transfer history; real-time charges running total; care team handoff notes | `StatusPipeline` header with next-step action; LOS ring vs expected; related-records rail; activity with diffs |
+| 3.9 Bed and Room Board | Real-time bed state machine (Vacant → Reserved → Occupied → Cleaning → Vacant) with housekeeping SLA timers; predicted availability ("Bed 312-A likely free by 2 PM"); drag a patient to a bed to transfer with rule checks; isolation and gender rules | Floor plan with pinch-zoom and heat overlay; ward accordion with occupancy rings; presentation mode for the bed management office; state-change ripple |
+| 3.10 Wards, Rooms and Beds Setup | Bulk create rooms and beds from a pattern ("Rooms 301–320, 2 beds each"); bed attributes (telemetry, isolation, bariatric); version history of layout changes | Tree view (ward → room → bed) with inline edit; change preview and impact summary before save |
+| 3.11 Doctor and Staff Directory | Availability now (on duty, on call, off) from the roster; skills and privileges search; credential status from module 16 | Card / table toggle; presence dots; quick contact actions; group by department |
+| 3.12 Staff Profile | Workload metrics (patients today, hours this week, overtime risk); privileges and credential expiry countdowns; schedule preview | Header with status and next shift; tabs with counts; activity timeline |
+| 3.13 Duty Roster | Auto-fill draft from rules (minimum staffing, skill mix, rest hours) with explanations; coverage-gap and conflict detection; shift swap requests with approval; publish and lock with version history | Coverage heat map per hour; drag shifts on desktop, day list on phones; compare two weeks |
+| 3.14 Departments | Department KPIs (census, LOS, revenue); head of department and escalation chain; service catalog | Cards with sparklines; drill to department dashboard; org chart view |
+| 3.15 Discharge Tracker | Discharge-before-noon goal tracking; blocker analysis by checklist item; predicted discharges for tomorrow; bulk notify pharmacy and billing | Group by ward; checklist progress cells; SLA chips; insight card on the top blocker |
+| 3.16 Discharge Workspace | Checklist with dependencies and owners; AI-drafted discharge summary (labeled, editable) from the admission record; medication reconciliation diff (admission vs discharge); follow-up booking with next available | Split workspace with document preview; pre-submit checklist blocking "Complete discharge"; signature with step-up MFA |
+| 3.17 Hospital Billing (Invoices) | Aging buckets; payer vs patient responsibility split; bulk finalize and send; outstanding totals footer | Saved views with counts; currency totals; aging chips; row expansion with line items |
+| 3.18 Invoice Detail | Package vs itemized comparison; discount approval workflow; payment plan setup; claim creation handoff to RCM with status | Invoice document preview; edit-in-place line items with running totals; activity with diffs |
+| 3.19 Billing Packages and Charge Master | Price change scheduling with effective dates; package profitability from historical invoices; bulk price update by percentage with preview | Diff before save; version history; inline edit grid with validation |
+| 3.20 Hospital Reports | Report builder (measure, dimension, filters); comparison periods; scheduled delivery; narrative summary | Drill-down chain with breadcrumbs; chart / table toggle; export PDF/Excel/CSV |
+
+**Additional acceptance criteria**
+
+- [ ] Census, occupancy, and bed states stay consistent across the dashboard, Bed Board, Admissions, and Discharge Tracker after any admission, transfer, or discharge.
+- [ ] Bed recommendation never offers a bed that violates type, isolation, or gender rules, and explains why other beds were excluded.
+- [ ] The roster auto-fill explains every unfilled shift and every rule it relaxed.

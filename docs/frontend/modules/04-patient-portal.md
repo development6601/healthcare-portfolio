@@ -649,3 +649,40 @@ Persona switches are noted per step. The Scenario Launcher seeds Carol Chambers 
 - [ ] The "Need help?" assistant answers seeded intents with deep links, shows the emergency banner on red-flag phrases, and escalates to a person.
 - [ ] The layout is mobile-first with the bottom tab bar under 768px, 44px touch targets, and text never below 14px.
 - [ ] The Scenario Launcher runs the "Patient Self-Service Journey" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15, the requirements of its archetype, and the patient-facing rules in section 3.12 of that standard. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** proxy access switcher (self, child, parent in care) on every patient page; English / Spanish UI label toggle (simulated); plain-language "What this means" disclosures on every clinical item; the "Need help?" assistant (module 17) knows the current page; installable-app feel (add-to-home-screen prompt and offline-friendly read of the last loaded data, simulated).
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Patient Sign-in | Passwordless magic link and passkey options (simulated); remember device; proxy account picker after sign-in | Friendly illustration; inline error recovery; biometric-style success animation |
+| 3.2 Account Activation | Identity verification with selfie and ID capture (simulated); progress saved between steps; proxy access request during activation | Full-screen steps on phones; live progress; success celebration |
+| 3.3 Password Recovery | Choice of SMS or email code; strength meter with tips; breached-password check (simulated) | Animated strength meter; clear next steps |
+| 3.4 Patient Home | Personalized next steps ranked by urgency (check in for tomorrow's visit, pay balance, due screening, refill ready); health snapshot with goal progress; reminders | Warm greeting with time of day; staggered cards; goal rings; "All caught up" state |
+| 3.5 My Health Record | Download and share records (PDF, simulated FHIR export, share link with expiry); health summary for travel or a new doctor; correction request on any item | Category tabs with counts; plain-language explanations; timeline view |
+| 3.6 Visit Summary | After-visit instructions checklist the patient can tick; questions for the care team linked to the visit; add follow-up to calendar | Printable summary; collapsible sections; progress on instructions |
+| 3.7 My Appointments | Online check-in with forms and copay; reschedule and cancel within policy; travel directions and parking info; add to calendar | Countdown to next visit; check-in progress; virtual-visit "Join" state |
+| 3.8 Book Appointment | Symptom-based visit type suggestion (labeled); provider matching by language, gender, and rating; price estimate; waitlist for earlier slots | Provider cards with ratings; SlotPicker with "Soonest" badge; success check and calendar add |
+| 3.9 Medications and Refills | Refill eligibility check with reason when not eligible; pharmacy selection with price comparison (simulated); medication reminders schedule | Pill identification images; adherence streaks; refill status pipeline |
+| 3.10 Test Results | Trend view for repeated tests; "New" badges; questions about a result go straight to a message | Plain-language range bars; sparkline per test; release-delay explanation |
+| 3.11 Result Detail | Personalized explanation of the value vs range and vs last result; related education; "Ask my doctor" prefilled message | Count-up value; range visualization; trend chart; feedback "Was this helpful?" |
+| 3.12 Messages Inbox | Topic routing (billing, prescription, clinical) with expected response time; search; attachments | Unread state; response-time chips; filters |
+| 3.13 Message Thread | Attachments with preview; typing indicator and read receipts (simulated); suggested replies; convert to visit request | Composer pinned above the keyboard; message status ticks |
+| 3.14 Billing and Statements | Explanation of benefits in plain language; payment plans; insurance claim status per visit; HSA/FSA receipts | Balance breakdown donut; statement timeline; plan progress ring |
+| 3.15 Pay Balance | Partial payments; saved cards (simulated); payment plan enrollment; financial assistance application link | Wallet-style buttons; amount slider; success animation with receipt |
+| 3.16 Receipt | Download, email, and share receipt; itemized allocation to visits | Print-ready receipt layout |
+| 3.17 My Virtual Visits | Pre-visit device check reminder; join window countdown; visit history with summaries | Join button that activates 15 min before; device check status |
+| 3.18 Profile | Insurance card capture with auto-fill (simulated OCR); family and proxy management with granular permissions; notification preferences per channel and topic; security log of sign-ins and devices | Section list → section pages on phones; diff before save; device list with revoke |
+| 3.19 Portal Administration Dashboard | Adoption funnel (invited → activated → active); message response-time SLA; feature usage analytics | Funnel chart; KPI targets; insight strip |
+| 3.20 Patient Accounts and Invitations | Bulk invitations with personalized templates; resend cadence; proxy access approvals; account lock and unlock | Saved views; bulk progress toast; activation status pipeline |
+| 3.21 Patient Message Pools | Routing rules by topic and location; workload balancing; SLA breach escalation; AI-drafted replies (labeled) | Two-pane conversation workspace; SLA chips; assignment inline edit |
+| 3.22 Refill Request Queue | Protocol-based auto-approval suggestions (labeled CDS rule) for eligible refills; bulk approve; last visit and labs context | Row expansion with med history; SLA chips; keyboard triage |
+| 3.23 Portal Settings | Feature toggles per location; result release delay rules by test type; branding preview | Live preview; impact summary; change history |
+
+**Additional acceptance criteria**
+
+- [ ] Switching proxy context changes every portal page to the selected person's data and clearly shows whose record is open.
+- [ ] Every clinical value the patient sees has a plain-language explanation and a way to ask the care team about it.

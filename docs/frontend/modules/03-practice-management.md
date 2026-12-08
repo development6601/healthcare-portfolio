@@ -390,3 +390,27 @@ The Scenario Launcher seeds Sunrise Family Clinic with Dr. Chen's template and s
 - [ ] Checkout collects copays by card (test cards), cash with change, or check; produces a receipt; and updates Balances and RCM patient payments. Portal payments appear in Balances.
 - [ ] The end-of-day collections report totals by method, provider, and user, matches the closed day, and exports to PDF/Excel/CSV.
 - [ ] The Scenario Launcher runs "New Patient Clinic Visit" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** a practice-day simulation that moves patients through the flow board in real time; no-show risk scoring on every appointment; eligibility status reused everywhere a patient appears; cost estimates before the visit.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Front Office Dashboard | Patient flow board with stage timers (Arrived → Roomed → With provider → Checkout); bottleneck detection ("Room wait above 15 min for 3 patients"); provider running-late alerts with patient notification | Flow board with live movement; wait-time rings; TV mode for the front desk |
+| 3.2 Appointment Scheduler | Multi-provider grid with conflict detection, credentialing lock, and room resources; smart "Find next available" across providers by visit type; waitlist auto-offer; recurring series; bulk reschedule for provider absence | Drag and resize blocks; availability shading; now line; mini month with density dots; agenda on phones |
+| 3.3 Patient List | Saved views (new patients, balance due, missing insurance); recall lists (due for follow-up); bulk outreach to CRM | Row expansion with balance, next appointment, and alerts; favorites; completeness meters |
+| 3.4 Patient Account | Ledger with running balance; payment plan management; statement history; insurance coverage timeline | Account summary header; activity with diffs; print statement |
+| 3.5 Payers and Plans | Payer performance (days to pay, denial rate); fee schedule comparison by payer; contract expiry alerts | Comparison table; sparklines; expiry countdown chips |
+| 3.6 Visit Charges | Charge lag tracking; missing-charge detection (visit completed without charges); coding suggestions; bulk submit to claims | Totals footer; aging chips; inline edit of codes with validation |
+| 3.7 Practice Claims | Claim scrubber results inline; status tracking from RCM; bulk resubmit | Status pipeline cells; group by payer; currency totals |
+| 3.8 Patient Balances and Collections | Propensity-to-pay segmentation; automated reminder cadence (simulated); payment plan offers; bulk statement send | Aging buckets chart with drill; segment chips; totals footer |
+| 3.9 Practice Performance Reports | Provider productivity (RVUs, visits, no-show rate); comparison periods; benchmarks; narrative summary | Drill-down chain; chart / table toggle; scheduled reports |
+| 3.10 Practice Setup | Visit type templates (duration, resources, color); scheduling rules builder; change history | Section search; diff before save; impact summary |
+
+**Additional acceptance criteria**
+
+- [ ] Scheduling never books a locked provider, a double-booked room, or a slot outside the visit type's rules, and explains every rejection.
+- [ ] Missing-charge detection lists every completed visit without charges within one refresh.

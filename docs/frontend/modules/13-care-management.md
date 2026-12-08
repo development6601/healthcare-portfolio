@@ -487,3 +487,28 @@ The Scenario Launcher switches to **Hospital admin / Physician** for Step 1, the
 - [ ] A discharge completed in HMS for a CHF patient creates a New row in the TCM queue; Accept and enroll starts the 48-hour clock; the guided call, medication reconciliation, and PCP booking within 7 days work and update the row.
 - [ ] Progress Tracking shows goal attainment, adherence, outcome measures, a daily weight chart with dry-weight and alert bands, and progress notes; a completed PCP visit marks the visit goal Met.
 - [ ] The Scenario Launcher runs "Post-Discharge Care Transition" end to end without dead ends, ending with Kevin O'Brien stepped down to monthly CCM.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** the floating CCM timer is the single source of billable time across every page; caseload acuity balancing; every patient shows a "next contact due" countdown; care plans are shared live with EHR and the Patient Portal.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 My Caseload | Prioritized day list (TCM deadlines, overdue contacts, alerts); acuity-weighted caseload size; one-click start call with timer | Day plan with countdown chips; insight strip; quick actions |
+| 3.2 Enrolled Patients | Program and acuity filters; billing readiness per patient this month; bulk reassign | Saved views; progress rings for minutes; row expansion |
+| 3.3 Enroll Patient | Eligibility from problems and payer; consent capture with signature; care team auto-suggestion; draft autosave | Conditional steps; live summary rail; success with next actions |
+| 3.4 Care Record: Care Plan | Goals with measurable targets linked to data; barriers and interventions; patient-facing version; versioning | Goal progress rings; plan compare; print patient plan |
+| 3.5 Care Team | Roles and responsibilities; contact availability; handoff notes | Team cards with presence; activity |
+| 3.6 CCM Activities and Time | Activity templates; time attribution to billing codes (99490, 99439); validation of billable activity types | Floating timer pill; time totals; billing progress |
+| 3.7 Progress Tracking | Outcome trends vs goals; PROMs (patient-reported outcomes); annotations for interventions | Multi-metric chart with target bands; annotations |
+| 3.8 Care Teams | Workload per team member; coverage and backup | Workload bars; drill to caseload |
+| 3.9 CCM Time and Billing Readiness | Month-end projection of billable patients; missing-consent detection; bulk submit to billing | Progress rings; totals footer; insight on patients near threshold |
+| 3.10 Care Coordination Tasks | Cross-organization tasks with external partners; SLA tracking; bulk reassign | Kanban with aging; group by owner |
+| 3.11 Post-Discharge Follow-up | TCM 2-business-day contact and 7/14-day visit tracking; readmission risk; medication reconciliation | 48-hour clock rings; critical style on breach; pipeline per patient |
+
+**Additional acceptance criteria**
+
+- [ ] The CCM timer survives navigation and reload, and its minutes match the billing readiness page.
+- [ ] TCM deadlines respect business days and the scenario clock.

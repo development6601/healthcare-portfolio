@@ -500,3 +500,27 @@ The Scenario Launcher seeds Beatrice Bell (`MRN-118204`, Sunrise Family Clinic, 
 - [ ] API Monitoring shows calls/min, latency percentiles with the SLO line, error rates by status class, per-client usage against quota, and a live request tail that can be paused.
 - [ ] Failed messages appear in the Error and Retry Queue with a reason and suggested fix; edit and resend shows a `DiffView` and requires a reason; bulk retry reports per-row results; transient errors auto-retry with a countdown.
 - [ ] The Scenario Launcher runs "Order and Result Exchange" end to end without dead ends.
+
+## 9. Advanced capabilities
+
+Every page in this module meets the [Advanced Experience Standard](../foundation/09-advanced-experience-standard.md): universal capabilities U1–U15 and the requirements of its archetype. The table adds the module-specific advanced features on top of section 3.
+
+**Module-wide:** every message links to the business event that produced it and the record it changed in other modules; throughput and error rates stream in real time; replay and resend are audited; PHI inside messages is masked for users without PHI permission.
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| 3.1 Integration Health Dashboard | Throughput, latency, and error rate per connection with SLOs; anomaly detection; incident timeline | Live charts; connection health tiles; TV mode |
+| 3.2 Connections | Health score per connection; certificate and credential expiry; bulk pause and resume | Status chips; expiry countdowns; saved views |
+| 3.3 Connection Detail | Configuration versioning; test message send; mapping overview; uptime history | Tabs with counts; diff before save; uptime bar |
+| 3.4 Message Log | Full-text search across segments; correlation by patient or order; live tail with pause | Live feed with "Pause"; virtualized list; group by status |
+| 3.5 Message Viewer | Segment tree with field descriptions; compare two messages; validation against the profile | Code view with wrap toggle; diff view; copy field path |
+| 3.6 HL7 and FHIR Workbench | Mapping builder with test runs; validation against profiles; transform preview | Split input/output; live validation |
+| 3.7 Health Data Exchange | Query patient records from external networks (simulated); consent checks; record reconciliation | Result list with source chips; reconcile side by side |
+| 3.8 API Management | API keys with scopes, rotation, and expiry; rate limits; developer documentation preview | Step-up MFA for key reveal; copy with masking |
+| 3.9 API Monitoring | Latency percentiles; error breakdown; consumer usage | Percentile charts; drill to requests |
+| 3.10 Error and Retry Queue | Root-cause grouping; bulk retry with progress; fix-and-replay; auto-retry policies | Group by error; bulk progress toast; partial failure summary |
+
+**Additional acceptance criteria**
+
+- [ ] Every message shows the business event and the records it touched, with links into the other modules.
+- [ ] A bulk retry reports progress and lists every message that failed again with its reason.

@@ -213,3 +213,21 @@ PageHeader: "Good morning, Maria"   Monday, Dec 7, 2026 · City General Hospital
 - [ ] Global search respects PHI scope and logs denied access.
 - [ ] The notification center, task list, and profile tabs are fully interactive with mock data.
 - [ ] 403/404/500/maintenance/offline states are reachable and styled.
+
+## 14. Advanced capabilities
+
+Authentication and global pages meet the [Advanced Experience Standard](09-advanced-experience-standard.md) like every module page. On top of sections 1–12:
+
+| Page | Advanced functionality | Advanced UI |
+|------|------------------------|-------------|
+| Staff Sign-in | Remember device; risk-based sign-in (new device or location triggers MFA even for non-enforced roles, simulated); last sign-in shown after success | Animated brand panel; inline recovery for every error; Caps Lock and keyboard-layout hints |
+| MFA Challenge and Setup | Trusted device for 30 days; backup code usage count; factor recovery flow | OTP pop, shake, and success animations; QR code with manual key copy |
+| Home (role-based dashboard) | Widget customization per user (show, hide, reorder, reset); "Needs your attention" action center across modules; insight strip; date range with comparison on every KPI; recently viewed and favorites | Page choreography; KPI targets with progress; drag reorder on desktop, "Move up/down" on phones |
+| Global Search Results | Typo-tolerant search across patients, records, pages, and actions; filters by type, module, and date; search history and saved searches; keyboard result navigation | Grouped results with highlighted matches; preview pane on desktop; type chips |
+| Notification Center | Group by source and thread; snooze, mute a source, and mark all read with undo; rules for which events notify (from Preferences); live insert | Unread state; filters; swipe actions on phones |
+| My Tasks | List, board, and calendar views; subtasks; recurring tasks; due-date countdowns; bulk complete and reassign; tasks created from any record keep a link back | Board / list / calendar toggle; aging chips; keyboard triage |
+| My Profile | Session and device list with revoke; notification matrix (event × channel); keyboard shortcut reference; accessibility preferences (reduce motion, density, larger text) | Section list → section pages on phones; diff before save |
+| Organization Settings | Section search; change history with restore; impact summary before save; Demo tab with scenario clock and data controls | Settings archetype with left section nav; diff before save |
+| System pages | 404 suggests the closest matching routes; 500 shows a copyable incident ID; maintenance shows a live countdown | Illustrations that draw in; one clear recovery action |
+
+- [ ] Every global page implements its row above and the universal capabilities that apply to it.

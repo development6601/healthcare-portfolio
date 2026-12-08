@@ -25,5 +25,10 @@ export default tseslint.config(
       '@typescript-eslint/consistent-type-imports': 'error',
     },
   },
+  {
+    // Gallery entries pair demo components with the entry list that registers them.
+    files: ['src/dev/gallery/entries/**/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
   prettier,
 )

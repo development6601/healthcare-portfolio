@@ -6,6 +6,7 @@
 - Motion: every component and page animates per docs/frontend/foundation/07-motion-and-animation.md using src/motion tokens and variants. Always support reduced motion. Animate only transform and opacity (plus SVG stroke/clip-path for charts).
 - Responsive: every page is fully functional from 320px to 2560px, portrait and landscape, per docs/frontend/foundation/08-responsive-design.md. Mobile-first Tailwind. Touch targets >= 44px on coarse pointers. No hover-only features. Never hide a feature on small screens.
 - Every page has loading (skeleton), empty, error (with Retry), and permission-denied states.
+- Advanced level only: no page or component is built "simple". Every page meets docs/frontend/foundation/09-advanced-experience-standard.md (universal capabilities U1–U15, its archetype requirements, the UI quality bar) plus the module's section 9 "Advanced capabilities" row for that page. Shared components expose the advanced capabilities in 03-component-library.md section 10, and pages use them by configuration.
 - Use the shared components from docs/frontend/foundation/03-component-library.md; only create module-specific components when the module doc defines them.
 - Routes, page names, and file names must match docs/frontend/foundation/04-app-shell-navigation-and-routing.md and the module docs (one page file per "### 3.N" page spec in features/<module>/pages/).
 - Demo data must use the canonical demo cast and ID formats in docs/frontend/foundation/05-mock-data-and-frontend-state.md.
